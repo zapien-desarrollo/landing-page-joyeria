@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nácar · Joyas de plata hechas a mano</title>
+  <meta name="description" content="Demo de tienda online de joyería hecha por Zapien: catálogo con filtros, talles con stock, guía de talle de anillo, cuotas, envíos y asistente 24 hs." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#eeebe7" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Jost:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="inicio">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+
+  <div class="demo-bar">
+    Tienda de demostración hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Los productos no están a la venta.
+  </div>
+
+  <p class="promo-bar">Envío gratis desde $80.000. Llega en una caja lista para regalar.</p>
+
+  <header class="header">
+    <div class="header__inner">
+      <button class="icon-btn header__menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <a class="logo" href="index.html" aria-label="Nácar, inicio">Nácar</a>
+      <nav class="nav" id="menu" aria-label="Categorías">
+        <a href="index.html?cat=aros#tienda">Aros</a>
+        <a href="index.html?cat=collares#tienda">Collares</a>
+        <a href="index.html?cat=anillos#tienda">Anillos</a>
+        <a href="index.html?cat=pulseras#tienda">Pulseras</a>
+        <a class="nav__sale" href="index.html?cat=ofertas#tienda">Ofertas</a>
+      </nav>
+      <button class="icon-btn cart-btn" type="button" aria-label="Abrir carrito" data-open-cart>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-btn__count" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== HERO ===== -->
+    <section class="hero wrap">
+      <div class="hero__content">
+        <h1 class="hero__title">Joyas para usar todos los días, y guardar para siempre.</h1>
+        <p class="hero__lead">Plata 925 y baño de oro de 18 k, hechas a mano en pequeñas tandas. No se oscurecen con el agua ni con el perfume.</p>
+        <div class="hero__actions">
+          <a class="btn btn--dark" href="#tienda">Ver la colección</a>
+          <a class="btn btn--outline" href="index.html?cat=regalos#tienda">Regalos hasta $40.000</a>
+        </div>
+      </div>
+      <!-- Arco: la forma de vitrina de joyería se repite en las categorías -->
+      <div class="hero__media arch" data-media data-name="Collar Luna">
+        <img data-fallback src="images/banners/hero.webp" alt="Collar Luna puesto" width="900" height="1200" fetchpriority="high" />
+      </div>
+    </section>
+
+    <!-- ===== CATEGORÍAS ===== -->
+    <section class="section wrap" aria-labelledby="cat-title">
+      <div class="section__head">
+        <h2 class="title" id="cat-title">Elegí por pieza</h2>
+      </div>
+      <div class="cats" data-categorias></div>
+    </section>
+
+    <!-- ===== MÁS REGALADOS ===== -->
+    <section class="section section--soft" aria-labelledby="top-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="title" id="top-title">Las que más se regalan</h2>
+          <a class="link-arrow" href="#tienda">Ver todas</a>
+        </div>
+        <div class="grid" data-destacados></div>
+      </div>
+    </section>
+
+    <!-- ===== GUÍA DE TALLE DE ANILLO ===== -->
+    <section class="section wrap ring" aria-labelledby="ring-title">
+      <div class="ring__text">
+        <h2 class="title" id="ring-title">¿No sabés su talle de anillo?</h2>
+        <p>Apoyá un anillo que ya use sobre la pantalla y elegí el círculo que coincide con el borde de adentro. Si no te queda, te lo cambiamos gratis.</p>
+      </div>
+      <div class="ring__tool">
+        <div class="ring__sizes" role="group" aria-label="Talles de anillo" data-ring></div>
+        <p class="ring__result" data-ring-result aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===== TIENDA ===== -->
+    <section class="section wrap" id="tienda" aria-labelledby="shop-title">
+      <div class="section__head">
+        <h2 class="title" id="shop-title">Toda la colección</h2>
+        <p class="shop__count" data-count aria-live="polite"></p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar productos">
+        <div class="chips" data-filter-cat>
+          <button type="button" class="chip is-active" data-value="">Todo</button>
+          <button type="button" class="chip" data-value="aros">Aros</button>
+          <button type="button" class="chip" data-value="collares">Collares</button>
+          <button type="button" class="chip" data-value="anillos">Anillos</button>
+          <button type="button" class="chip" data-value="pulseras">Pulseras</button>
+          <button type="button" class="chip" data-value="regalos">Hasta $40.000</button>
+          <button type="button" class="chip chip--sale" data-value="ofertas">Ofertas</button>
+        </div>
+        <div class="filters__selects">
+          <label class="select">
+            <span>Ordenar</span>
+            <select data-filter-orden>
+              <option value="">Destacados</option>
+              <option value="precio-asc">Menor precio</option>
+              <option value="precio-desc">Mayor precio</option>
+              <option value="nombre">A a Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid" data-catalogo></div>
+      <p class="empty" data-empty hidden>No hay piezas con esos filtros. <button type="button" class="link-btn" data-clear>Ver todo</button></p>
+    </section>
+
+    <!-- ===== BENEFICIOS ===== -->
+    <section class="perks" aria-label="Por qué comprar en Nácar">
+      <ul class="perks__list wrap">
+        <li><h3>Hechas a mano</h3><p>Cada pieza la hace Carolina en su taller de Córdoba, de a pocas por semana.</p></li>
+        <li><h3>Listas para regalar</h3><p>Llegan en una caja de cartón con una tarjeta escrita a mano, si la pedís.</p></li>
+        <li><h3>6 cuotas sin interés</h3><p>Con Mercado Pago o tarjeta, y 10 % menos pagando por transferencia.</p></li>
+      </ul>
+    </section>
+
+    <!-- ===== RESEÑAS ===== -->
+    <section class="section wrap" aria-labelledby="rev-title">
+      <div class="section__head">
+        <h2 class="title" id="rev-title">Lo que cuentan las que ya las usan</h2>
+      </div>
+      <ul class="reviews">
+        <li class="review">
+          <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+          <p>"Se lo regalé a mi mamá con la inicial de mi hermana y lloró. La caja es hermosa."</p>
+          <p class="review__who">Agustina, Dije con tu inicial</p>
+        </li>
+        <li class="review">
+          <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+          <p>"No sabía el talle de mi novia, le pregunté al asistente a la noche y con la guía acerté."</p>
+          <p class="review__who">Martín, Anillo Trenza</p>
+        </li>
+        <li class="review">
+          <p class="review__stars" aria-label="4 de 5 estrellas">★★★★☆</p>
+          <p>"Las uso hasta para bañarme y siguen igual. Tardaron una semana en llegar a Salta."</p>
+          <p class="review__who">Florencia, Argollas Mini</p>
+        </li>
+      </ul>
+      <p class="reviews__note">Reseñas de ejemplo.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner wrap">
+      <div>
+        <p class="logo">Nácar</p>
+        <p class="footer__text">Joyas de plata 925 y baño de oro hechas a mano en Córdoba.</p>
+      </div>
+      <div>
+        <h3>Ayuda</h3>
+        <ul>
+          <li><button type="button" class="link-btn" data-open-chat>Hablar con el asistente</button></li>
+          <li><a href="#" data-demo>Envíos y entregas</a></li>
+          <li><a href="#" data-demo>Cambios y devoluciones</a></li>
+          <li><a href="#" data-demo>Cuidado de las joyas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Medios de pago</h3>
+        <ul class="pay-list">
+          <li>Mercado Pago</li>
+          <li>Tarjetas de crédito y débito</li>
+          <li>Transferencia (10 % off)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__credit wrap">Demo de tienda online hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Nácar es una marca ficticia.</p>
+  </footer>
+
+  <!-- Carrito, asistente y aviso de demo (los arma main.js) -->
+  <div data-shell></div>
+
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
